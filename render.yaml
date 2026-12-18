@@ -1,0 +1,30 @@
+# Render Blueprint: New + > Blueprint > pick this repo.
+# Free web services sleep after 15 minutes without traffic and lose local files
+# on restart; see README "Keeping it awake" and "Data".
+services:
+  - type: web
+    name: toolbelt
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PUBLIC_URL
+        sync: false # https://<service-name>.onrender.com
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TRADIE_PHONE
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DEMO_SEED
+        value: "true"
+      - key: LLM_MODEL
+        value: claude-haiku-5-5

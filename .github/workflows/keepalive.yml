@@ -1,0 +1,17 @@
+# Optional backup pinger so the free Render instance is awake when a judge
+# calls. Set the repository variable KEEPALIVE_URL (Settings > Secrets and
+# variables > Actions > Variables) to https://<your-service>.onrender.com/healthz.
+# GitHub may delay or skip scheduled runs, so use cron-job.org (every 5 min) as
+# the main pinger and this as a backup. Delete this file after judging ends.
+name: keepalive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    if: ${{ vars.KEEPALIVE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 90 "${{ vars.KEEPALIVE_URL }}" || true
